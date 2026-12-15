@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data science atlas</title>
+<meta name="claude:search" content="An interactive study guide to data science from maths and statistics through machine learning, deep learning and modern AI. Each topic explains the intuition, gives a real-life example, works the calculation step by step and has a live 2D or 3D chart with sliders. Like an illustrated textbook or course notes with playable graphs, on a dark plum page with rose highlights.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--panel:#23152a;--panel2:#2c1c34;--line:#3d2a47;--ink:#fff;--mut:#cfc1d8;--rose:#ff8fa3;--dusk:#8f7aa8;--teal:#6fd6c4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--rose)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-weight:300;font-size:clamp(34px,5vw,52px)}
+h2{font-weight:600;font-size:22px;margin:40px 0 14px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:"JetBrains Mono",monospace;font-size:.9em}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--dusk)}
+button.pri{background:var(--rose);color:#1a0f1f;border-color:var(--rose);font-weight:600}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px max(2vw,16px);background:rgba(26,15,31,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+header .brand{white-space:nowrap;font-family:"Inter Tight";font-weight:600;font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto}
+header .brand span{color:var(--rose)}
+#menu{display:none}
+.prog{font-size:14px;color:var(--mut);white-space:nowrap}
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 65px)}
+aside{border-right:1px solid var(--line);background:var(--panel);position:sticky;top:65px;height:calc(100vh - 65px);overflow:auto;padding:16px 12px 40px}
+aside input{width:100%;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+aside h3{font-size:13px;font-weight:600;color:var(--dusk);margin:18px 8px 6px;font-family:Inter}
+aside a{display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:8px;color:var(--mut);text-decoration:none;font-size:14.5px;line-height:1.3}
+aside a:hover{background:var(--panel2);color:var(--ink)}
+aside a.on{background:var(--rose);color:#1a0f1f;font-weight:600}
+aside a i{flex:none;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--dusk)}
+aside a.done i{background:var(--teal);border-color:var(--teal)}
+main{padding:28px max(4vw,16px) 80px;max-width:1120px;width:100%}
+.crumb{color:var(--dusk);font-size:14px;margin-bottom:10px}
+.lead{font-size:18px;color:var(--mut);max-width:68ch;margin:16px 0 22px}
+.viz{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin-bottom:8px}
+.ctrls label{display:grid;gap:2px;font-size:13.5px;color:var(--mut);flex:1 1 150px;max-width:260px}
+.ctrls label b{color:var(--ink);font-weight:600}
+.ctrls input[type=range]{width:100%;accent-color:var(--rose);min-height:32px}
+.ctrls select,.ctrls input[type=text]{background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 10px;font-size:16px}
+.ctrls input[type=text]{width:100%}
+.plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px}
+.plot{width:100%}
+.readout{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:8px;font-size:14px;color:var(--mut)}
+.readout:empty{display:none}
+.readout div b{display:block;font-family:"Inter Tight";font-size:24px;font-weight:600;color:var(--ink);line-height:1.2}
+.readout div.hot b{color:var(--rose)}
+.readout p{margin:4px 0;flex-basis:100%}
+.note{font-size:13.5px;color:var(--dusk);margin-top:8px}
+.ex{background:var(--panel2);border-radius:14px;padding:16px 20px;max-width:75ch}
+.ex p{margin:0 0 8px}.ex p:last-child{margin:0}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s;max-width:78ch}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 18px 48px;border-left:1px solid var(--line);margin-left:15px}
+ol.steps li:last-child{border-color:transparent}
+ol.steps li::before{content:counter(s);position:absolute;left:-16px;top:-2px;width:31px;height:31px;border-radius:50%;background:var(--bg);border:1.5px solid var(--rose);color:var(--rose);display:grid;place-items:center;font-size:14px;font-weight:600}
+.f{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 16px;overflow-x:auto;margin-bottom:8px}
+.code{position:relative}
+.code pre{background:#120a16;border:1px solid var(--line);border-radius:12px;padding:16px;margin:0;font-size:14px;line-height:1.5}
+.code button{position:absolute;right:8px;top:8px;min-height:36px;font-size:13px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:44px;padding-top:20px;border-top:1px solid var(--line)}
+.foot a{text-decoration:none;max-width:45%}
+.foot a small{display:block;color:var(--dusk)}
+label.chk{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px}
+label.chk input{width:20px;height:20px;accent-color:var(--teal)}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center}
+.hero .plot{height:440px}
+.stats{display:flex;gap:30px;flex-wrap:wrap;margin:22px 0}
+.stats b{display:block;font-family:"Inter Tight";font-weight:300;font-size:44px;color:var(--rose);line-height:1}
+.stats span{font-size:14px;color:var(--mut)}
+.path{margin-top:30px;display:grid;gap:4px}
+.mod{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.mod .n{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--rose);display:grid;place-items:center;font-family:"Inter Tight";font-size:19px;color:var(--rose)}
+.mod h3{font-size:22px;font-weight:600}
+.mod p{margin:6px 0 10px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{font-size:13.5px;padding:5px 10px;border-radius:999px;background:var(--panel2);color:var(--mut);text-decoration:none}
+.chips a.done{background:rgba(111,214,196,.18);color:var(--teal)}
+.chips a:hover{color:var(--ink)}
+.bar{height:6px;background:var(--panel2);border-radius:3px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px;margin-top:10px}
+.how div{border-top:2px solid var(--dusk);padding-top:10px;color:var(--mut);font-size:15px}
+.how b{color:var(--ink);display:block;font-size:16px}
+table.t{border-collapse:collapse;font-size:14px;margin:8px 0}
+table.t td,table.t th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+table.t th{color:var(--dusk);font-weight:600}
+.jump{display:flex;gap:6px;margin:14px 0 0;padding-bottom:4px}
+.jump a{flex:none;font-size:14px;padding:8px 12px;border-radius:999px;background:var(--panel2);color:var(--mut);text-decoration:none}
+.jump a:hover{color:var(--ink)}
+.prose{max-width:75ch;color:var(--mut);font-size:17px;margin-bottom:18px}
+.prose p{margin:0 0 10px}
+h3.sub{font-size:17px;font-weight:600;margin:26px 0 10px;color:var(--rose)}
+table.sym td:first-child{white-space:nowrap;font-size:17px}
+table.sym td:last-child{text-align:left}
+table.sym{max-width:820px}
+.exam{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;max-width:860px}
+.exam .q{background:var(--panel2);border-radius:12px;padding:14px 16px;margin-bottom:18px}
+.exam .q>b,.exam .ans>b,.exam>b.sol{display:block;color:var(--rose);font-size:14px;margin-bottom:4px}
+.exam .sol{margin-bottom:14px}
+.exam .ans{border-top:1px solid var(--line);padding-top:12px;margin-top:4px;font-size:17px}
+.exam .ans>b{color:var(--teal)}
+.lead{color:var(--ink)}
+.loading{color:var(--dusk);padding:40px 0;text-align:center}
+@media(max-width:900px){
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ #menu{display:inline-block}
+ aside{position:fixed;left:0;top:65px;width:min(340px,88vw);z-index:30;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 0 100vmax rgba(0,0,0,0)}
+ body.nav aside{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.55)}
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .hero .plot{height:340px}
+}
+@media(prefers-reduced-motion:reduce){aside{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <button id="menu" type="button" aria-label="Show topics">Topics</button>
+ <a class="brand" href="#">Data science <span>atlas</span></a>
+ <span class="prog" id="prog"></span>
+</header>
+<div class="wrap">
+ <aside id="side"><input id="q" type="search" placeholder="Search topics" aria-label="Search topics"><nav id="nav"></nav></aside>
+ <main id="main"><p class="loading">Loading the atlas…</p></main>
+</div>
+<script>
+const R=String.raw, T=[];
+const C={rose:'#ff8fa3',dusk:'#8f7aa8',teal:'#6fd6c4',sun:'#f2d479',sky:'#7fb2ff',ink:'#ffffff',mut:'#cfc1d8',grid:'rgba(255,255,255,.08)'};
+const PAL=[C.rose,C.teal,C.sun,C.sky,C.dusk,'#ffffff'];
+const CS=[[0,'#1a0f1f'],[.35,'#4a2f5c'],[.7,'#8f7aa8'],[1,'#ff8fa3']];
+const CS2=[[0,'#6fd6c4'],[.5,'#23152a'],[1,'#ff8fa3']];
+const X=o=>{for(const k in o){const t=T.find(t=>t.id===k);if(t)Object.assign(t,o[k]);else console.error('unknown topic '+k)}};
+const P={
+ cur:'',timers:[],
+ every(fn,ms){if(matchMedia('(prefers-reduced-motion: reduce)').matches&&ms<0)return;const t=setInterval(fn,ms);P.timers.push(t);return t},
+ stop(){P.timers.forEach(clearInterval);P.timers=[]},
+ rng(s=1){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}},
+ randn(r){let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())},
+ ls(a,b,n){return Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1))},
+ range(n){return [...Array(n).keys()]},
+ sum(a){return a.reduce((s,x)=>s+x,0)},
+ mean(a){return P.sum(a)/a.length},
+ vr(a,d=0){const m=P.mean(a);return P.sum(a.map(x=>(x-m)**2))/(a.length-d)},
+ sd(a,d=0){return Math.sqrt(P.vr(a,d))},
+ q(a,p){const s=[...a].sort((x,y)=>x-y),i=(s.length-1)*p,lo=Math.floor(i);return s[lo]+(s[Math.ceil(i)]-s[lo])*(i-lo)},
+ f(x,d=2){return Number.isFinite(x)?(+x).toFixed(d):'—'},
+ esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))},
+ npdf(x,m=0,s=1){return Math.exp(-(((x-m)/s)**2)/2)/(s*Math.sqrt(2*Math.PI))},
+ erf(x){const t=1/(1+.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x>=0?y:-y},
+ ncdf(z){return .5*(1+P.erf(z/Math.SQRT2))},
+ ninv(p){let lo=-10,hi=10;for(let i=0;i<80;i++){const m=(lo+hi)/2;P.ncdf(m)<p?lo=m:hi=m}return(lo+hi)/2},
+ gln(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const v of c)s+=v/++y;return -t+Math.log(2.5066282746310005*s/x)},
+ gammaP(a,x){if(x<=0)return 0;if(x<a+1){let s=1/a,d=s,ap=a;for(let i=0;i<300;i++){d*=x/++ap;s+=d;if(Math.abs(d)<Math.abs(s)*1e-12)break}return s*Math.exp(-x+a*Math.log(x)-P.gln(a))}let b=x+1-a,c=1e300,d=1/b,h=d;for(let i=1;i<300;i++){const an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-12)break}return 1-Math.exp(-x+a*Math.log(x)-P.gln(a))*h},
+ betaI(x,a,b){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(P.gln(a+b)-P.gln(a)-P.gln(b)+a*Math.log(x)+b*Math.log(1-x));const cf=(x,a,b)=>{let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-300)d=1e-300;d=1/d;let h=d;for(let m=1;m<300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-12)break}return h};return x<(a+1)/(a+b+2)?bt*cf(x,a,b)/a:1-bt*cf(1-x,b,a)/b},
+ tcdf(t,df){const p=.5*P.betaI(df/(df+t*t),df/2,.5);return t>0?1-p:p},
+ chi2cdf(x,k){return P.gammaP(k/2,x/2)},
+ fcdf(x,a,b){return x<=0?0:P.betaI(a*x/(a*x+b),a/2,b/2)},
+ tpdf(t,df){return Math.exp(P.gln((df+1)/2)-P.gln(df/2))/Math.sqrt(df*Math.PI)*(1+t*t/df)**(-(df+1)/2)},
+ chi2pdf(x,k){return x<=0?0:Math.exp((k/2-1)*Math.log(x)-x/2-(k/2)*Math.log(2)-P.gln(k/2))},
+ fpdf(x,a,b){return x<=0?0:Math.exp(.5*(a*Math.log(a*x)+b*Math.log(b)-(a+b)*Math.log(a*x+b))-Math.log(x)-(P.gln(a/2)+P.gln(b/2)-P.gln((a+b)/2)))},
+ betapdf(x,a,b){return x<=0||x>=1?0:Math.exp((a-1)*Math.log(x)+(b-1)*Math.log(1-x)+P.gln(a+b)-P.gln(a)-P.gln(b))},
+ blobs(r,cs,n,s){const x=[],y=[],c=[];cs.forEach((m,k)=>{for(let i=0;i<n;i++){x.push(m[0]+s*P.randn(r));y.push(m[1]+s*P.randn(r));c.push(k)}});return{x,y,c}},
+ moons(r,n,z=.1){const x=[],y=[],c=[];for(let i=0;i<n;i++){const a=Math.PI*r(),k=i%2;x.push(k?1-Math.cos(a):Math.cos(a));y.push(k?.5-Math.sin(a):Math.sin(a));c.push(k)}return{x:x.map(v=>v+z*P.randn(r)),y:y.map(v=>v+z*P.randn(r)),c}},
+ L(x,y,name,color,o={}){return{x,y,name,type:'scatter',mode:'lines',line:{color,width:2.5,...(o.line||{})},...o}},
+ S(x,y,name,color,o={}){return{x,y,name,type:'scatter',mode:'markers',marker:{color,size:8,...(o.marker||{})},...o}},
+ B(x,y,name,color,o={}){return{x,y,name,type:'bar',marker:{color},...o}},
+ arrow(x0,y0,x1,y1,color,text=''){return{x:x1,y:y1,ax:x0,ay:y0,xref:'x',yref:'y',axref:'x',ayref:'y',showarrow:true,arrowhead:2,arrowsize:1.3,arrowwidth:2.5,arrowcolor:color,text,font:{color,size:14},xanchor:'left',yanchor:'bottom'}},
+ kv(list){return list.map(([k,v,hot])=>`<div class="${hot?'hot':''}">${k}<b>${v}</b></div>`).join('')},
+ plot(el,tr,l={}){
+  const ax={gridcolor:C.grid,zerolinecolor:'rgba(255,255,255,.28)',color:C.mut,linecolor:'rgba(255,255,255,.18)'};
+  const ax3={...ax,backgroundcolor:'rgba(0,0,0,0)',showbackground:false,gridcolor:'rgba(255,255,255,.14)'};
+  const {xaxis,yaxis,scene,...rest}=l;
+  const lay={paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{family:'Inter,system-ui,sans-serif',color:C.mut,size:13},margin:{l:46,r:12,t:28,b:40},showlegend:tr.length>1,legend:{orientation:'h',y:1.12,x:0,bgcolor:'rgba(0,0,0,0)'},hovermode:'closest',colorway:PAL,xaxis:{...ax,...xaxis},yaxis:{...ax,...yaxis},...rest};
+  if(scene)lay.scene={...scene,xaxis:{...ax3,...(scene.xaxis||{})},yaxis:{...ax3,...(scene.yaxis||{})},zaxis:{...ax3,...(scene.zaxis||{})}};
+  if(scene)lay.margin={l:0,r:0,t:10,b:0,...(l.margin||{})};
+  Plotly.react(el,tr,lay,{displayModeBar:false,responsive:true});
+ },
+ ctl(box,specs,draw,o={}){
+  const v={},bar=document.createElement('div');bar.className='ctrls';
+  const run=ev=>draw(v,o.n>1?plots:plots[0],info,ev);
+  for(const s of specs){
+   const id=P.cur+'-'+(s.k||s.btn).replace(/\W/g,'');
+   if(s.btn){const b=document.createElement('button');b.type='button';b.id=id;b.textContent=s.btn;if(s.pri)b.className='pri';b.onclick=()=>run(s.k||s.btn);bar.append(b);continue}
+   const w=document.createElement('label');w.htmlFor=id;
+   if(s.opt){v[s.k]=s.v??s.opt[0][0];w.innerHTML=s.l;const se=document.createElement('select');se.id=id;se.innerHTML=s.opt.map(([a,b])=>`<option value="${a}"${a===v[s.k]?' selected':''}>${b}</option>`).join('');se.onchange=()=>{v[s.k]=se.value;run(s.k)};w.append(se)}
+   else if(s.text!==undefined){v[s.k]=s.text;w.innerHTML=s.l;w.style.maxWidth='100%';w.style.flexBasis='100%';const t=document.createElement('input');t.type='text';t.id=id;t.value=s.text;t.oninput=()=>{v[s.k]=t.value;run(s.k)};w.append(t)}
+   else{v[s.k]=s.v;const out=document.createElement('b');const fmt=x=>s.fmt?s.fmt(x):x;out.textContent=fmt(s.v);w.innerHTML=s.l+' ';w.append(out);const r=document.createElement('input');r.type='range';r.id=id;r.min=s.min;r.max=s.max;r.step=s.step??1;r.value=s.v;r.oninput=()=>{v[s.k]=+r.value;out.textContent=fmt(+r.value);run(s.k)};w.append(r)}
+   bar.append(w)
+  }
+  const pw=document.createElement('div');pw.className='plots';
+  const plots=P.range(o.n||1).map(()=>{const d=document.createElement('div');d.className='plot';d.style.height=(o.h||380)+'px';pw.append(d);return d});
+  const info=document.createElement('div');info.className='readout';
+  if(specs.length)box.append(bar);box.append(pw,info);
+  run('init');
+  return{v,run,plots,info};
+ }
+};
+</script>
+<script src="js/math.js"></script>
+<script src="js/prob.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/data.js"></script>
+<script src="js/ml.js"></script>
+<script src="js/unsup.js"></script>
+<script src="js/ts.js"></script>
+<script src="js/dl.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/x/math.js"></script>
+<script src="js/x/prob.js"></script>
+<script src="js/x/stats.js"></script>
+<script src="js/x/data.js"></script>
+<script src="js/x/ml.js"></script>
+<script src="js/x/unsup.js"></script>
+<script src="js/x/ts.js"></script>
+<script src="js/x/dl.js"></script>
+<script src="js/x/ai.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
