@@ -105,10 +105,10 @@ table.sym td:last-child{text-align:left}
 table.sym{max-width:820px}
 .exam{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;max-width:860px}
 .exam .q{background:var(--panel2);border-radius:12px;padding:14px 16px;margin-bottom:18px}
-.exam .q>b,.exam .ans>b,.exam>b.sol{display:block;color:var(--rose);font-size:14px;margin-bottom:4px}
+.exam .q>b:first-child,.exam .ans>b:first-child,.exam>b.sol{display:block;color:var(--rose);font-size:14px;margin-bottom:4px}
 .exam .sol{margin-bottom:14px}
 .exam .ans{border-top:1px solid var(--line);padding-top:12px;margin-top:4px;font-size:17px}
-.exam .ans>b{color:var(--teal)}
+.exam .ans>b:first-child{color:var(--teal)}
 .lead{color:var(--ink)}
 .big{background:var(--panel2);border-radius:14px;padding:14px 20px;max-width:75ch;font-size:17px;margin-bottom:14px}
 .big>b{display:block;color:var(--rose);font-size:14px;margin-bottom:4px}
@@ -118,19 +118,19 @@ ol.long h4{font-family:"Inter Tight";font-size:19px;font-weight:600;margin:0 0 8
 ol.long p{margin:0 0 10px;color:var(--mut);line-height:1.65}
 ol.long p b{color:var(--ink)}
 main .katex{position:relative}
-main .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+main .katex-display{overflow-x:auto;overflow-y:hidden;padding:7px 0}
 .eq,.f,.scroll{position:relative}
 .eq{overflow-x:auto;overflow-y:hidden;margin:4px 0 10px;padding:2px 0}
-.eq .katex-display{margin:.4em 0;text-align:left}
+.eq .katex-display{margin:0;text-align:left}
 .eq .katex-display>.katex{text-align:left}
 .num{border-left:3px solid var(--teal);background:rgba(111,214,196,.08);border-radius:0 10px 10px 0;padding:10px 16px;margin:4px 0 12px;line-height:1.75}
-.num>b{display:block;color:var(--teal);font-size:13px}
+.num>b:first-child{display:block;color:var(--teal);font-size:13px}
 details.more{max-width:820px;border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:12px 0}
 details.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--rose);font-weight:600}
 details.more[open]{padding-bottom:14px}
 .loading{color:var(--dusk);padding:40px 0;text-align:center}
 @media(max-width:900px){
- main .katex:not(.katex-display>.katex){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+ main .katex:not(.katex-display>.katex){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:8px 0;margin:-8px 0}
  .wrap{grid-template-columns:minmax(0,1fr)}
  #menu{display:inline-block}
  aside{position:fixed;left:0;top:65px;width:min(340px,88vw);z-index:30;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 0 100vmax rgba(0,0,0,0)}
