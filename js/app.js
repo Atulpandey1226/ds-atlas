@@ -10,6 +10,27 @@ const M=[
  ['dl','Deep learning','From one neuron to transformers: networks that learn their own features.'],
  ['ai','Modern AI','Language models, retrieval, reinforcement learning, generative models and search.']
 ];
+const READ=[
+ ['x_i','“x sub i”: the i-th value in a list. If x = 4, 7, 9 then \\(x_1=4\\), \\(x_2=7\\), \\(x_3=9\\).'],
+ ['\\sum_{i=1}^{n}x_i','“Add them all up”: \\(x_1+x_2+\\dots+x_n\\). It is just a loop with a running total. The small text below says where to start, the text above where to stop.'],
+ ['\\prod_{i}x_i','“Multiply them all”: the same loop, but multiplying instead of adding.'],
+ ['\\bar x','“x bar”: the average of the x values.'],
+ ['\\hat y','“y hat”: a guess made by a model or from a sample. Plain y is the true value.'],
+ ['\\Delta x','“Delta x”: a change in x.'],
+ ['f(x)','A machine called f: put x in, get a number out.'],
+ ['\\frac{dL}{dw}','Derivative: if I nudge w up a tiny bit, how much does L change per unit of nudge? It is a slope.'],
+ ['\\frac{\\partial L}{\\partial w}','Partial derivative: the same slope, when L depends on several things and only w is nudged while the rest stay frozen.'],
+ ['\\nabla L','“Gradient”: the list of all those partial slopes, one per variable.'],
+ ['\\log x,\\ \\ln x','The power you must raise a base to, to get x. ln uses base e ≈ 2.718. In data science “log” usually means ln. Its superpower: \\(\\ln(ab)=\\ln a+\\ln b\\).'],
+ ['e^x,\\ \\exp(x)','The number 2.718… raised to the power x. Always positive. It undoes ln.'],
+ ['|x|,\\ \\|v\\|','|x| is a number without its minus sign; ‖v‖ is the length of a vector.'],
+ ['P(A\\mid B)','Probability of A, given that we already know B happened. Read the bar as “given”.'],
+ ['E[X]','Expected value: the long-run average of X.'],
+ ['\\arg\\min_w L(w)','“The w that makes L smallest” (not the smallest value itself, but where it happens).'],
+ ['x\\in S','x is a member of the set S.'],
+ ['\\propto,\\ \\approx,\\ \\Rightarrow','“is proportional to”, “is roughly”, “therefore”.'],
+ ['w\\leftarrow w+1','Assignment, as in code: replace w by the value on the right.']
+];
 const $=s=>document.querySelector(s), main=$('#main'), nav=$('#nav');
 let done={};try{done=JSON.parse(localStorage.getItem('dsatlas-done')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('dsatlas-done',JSON.stringify(done))}catch(e){}};
@@ -97,9 +118,12 @@ function topic(id){
  ${t.viz?`<div class="viz" id="viz"><p class="loading">Loading the chart…</p></div>${t.note?`<p class="note">${t.note}</p>`:''}`:''}
  ${t.ex?`<h2>Real-life example</h2><div class="ex">${t.ex}</div>`:''}
  <h2 id="s-maths">The maths behind it</h2>
- ${t.maths?`<ol class="steps">${t.maths.map(s=>`<li>${s}</li>`).join('')}</ol>`:''}
+ ${t.long?`<div class="big"><b>The big idea</b>${t.long.big}</div>`:''}
+ <details class="more"><summary>New to maths notation? How to read these symbols</summary><div class="scroll"><table class="t sym"><tbody>${READ.map(([s,m])=>`<tr><td>\\(${s}\\)</td><td>${m}</td></tr>`).join('')}</tbody></table></div></details>
+ ${t.vars?`<h3 class="sub">First, meet the symbols</h3><div class="scroll"><table class="t sym"><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>${t.vars.map(([s,m])=>`<tr><td>\\(${s}\\)</td><td>${m}</td></tr>`).join('')}</tbody></table></div>`:''}
+ ${t.long?`<h3 class="sub">Now build it up slowly</h3><ol class="steps long">${t.long.steps.map(s=>`<li><h4>${s.h}</h4>${s.b}</li>`).join('')}</ol>`:''}
  ${t.f?`<h3 class="sub">Key formulas</h3>${t.f.map(x=>`<div class="f" data-tex="${P.esc(x)}"></div>`).join('')}`:''}
- ${t.vars?`<h3 class="sub">What each symbol means</h3><div class="scroll"><table class="t sym"><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>${t.vars.map(([s,m])=>`<tr><td>\\(${s}\\)</td><td>${m}</td></tr>`).join('')}</tbody></table></div>`:''}
+ ${t.maths?(t.long?`<details class="more"><summary>Short version for revision</summary><ol class="steps">${t.maths.map(s=>`<li>${s}</li>`).join('')}</ol></details>`:`<ol class="steps">${t.maths.map(s=>`<li>${s}</li>`).join('')}</ol>`):''}
  ${t.loss?`<h2 id="s-loss">Loss function</h2><div class="prose">${t.loss}</div>`:''}
  ${t.steps?`<h2 id="s-steps">How it works, step by step</h2><ol class="steps">${t.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`:''}
  ${t.exam?`<h2 id="s-exam">Exam-style worked example</h2><div class="exam"><div class="q"><b>Question</b>${t.exam.q}</div><b class="sol">Solution</b><ol class="steps">${t.exam.s.map(s=>`<li>${s}</li>`).join('')}</ol><div class="ans"><b>Answer</b>${t.exam.a}</div></div>`:''}
