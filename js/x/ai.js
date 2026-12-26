@@ -5,7 +5,7 @@ maths:[R`<b>BPE (byte-pair encoding)</b> training: start with characters as the 
 vars:[[R`V`,'Vocabulary size'],[R`(a,b)`,'An adjacent pair of symbols'],[R`\text{count}(a,b)`,'How often the pair occurs in the corpus'],[R`T`,'Number of tokens in a text']],
 loss:R`<p>BPE greedily merges the most frequent pair, which (roughly) shortens the corpus the most per merge: it is a compression objective. The unigram tokenizer (SentencePiece) instead maximises the likelihood of the corpus under a token-probability model, \(\sum\log P(\text{segmentation})\). The model's training loss is then measured per token, so the tokenizer changes what "loss per token" means; compare models by bits per byte or per character.</p>`,
 exam:{q:R`Corpus word counts: "low" ×5, "lower" ×2, "newest" ×6, "widest" ×3. Run the first four BPE merges (break ties by taking the first pair found) and tokenize the new word "lowest".`,
-s:[R`Pair counts (character level): e–s: newest 6 + widest 3 = 9; s–t: 9; w–e: lower 2 + newest 6 = 8; l–o: 7; o–w: 7; n–e: 6; e–w: 6; …`,R`Merge 1: e + s → "es" (9).`,R`Merge 2: "es" + t → "est" (9).`,R`Merge 3: l + o → "lo" (7).`,R`Merge 4: "lo" + w → "low" (7).`,R`"lowest" = l o w e s t → apply merges: "low" + "est" = 2 tokens.`],
+s:[R`Pair counts (character level): e–s: newest 6 + widest 3 = 9; s–t: 9; w–e: lower 2 + newest 6 = 8; l–o: 7; o–w: 7; n–e: 6; e–w: 6; …`,R`Merge 1: e + s → "es" (9).`,R`Merge 2: "es" + t → "est" (9).`,R`Merge 3: l + o → "lo" (7).`,R`Merge 4: "lo" + w → "low" (7).`,R`"lowest" = ${tok('l|o|w|e|s|t')} → apply merges: "low" + "est" = 2 tokens.`],
 a:R`Merges: es, est, lo, low. "lowest" → [low, est].`}},
 
 'llm-generation':{

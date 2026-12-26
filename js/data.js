@@ -101,7 +101,7 @@ code:R`import numpy as np
 from sklearn.linear_model import LogisticRegression
 X2 = np.c_[X, (X**2).sum(axis=1)]   # add z = x^2 + y^2
 print(LogisticRegression().fit(X2, y).score(X2, y))   # ~1.0`,
-note:'Slide the lift up to raise each point by x² + y². The teal plane is the linear boundary in the new space.',
+note:'Slide the lift up to raise each point by x² + y². The yellow plane is the linear boundary in the new space.',
 viz(box,P){const r=P.rng(4),x=[],y=[],c=[];for(let i=0;i<220;i++){const k=i%2,rad=k?1.5+.5*r():.9*r(),a=2*Math.PI*r();x.push(rad*Math.cos(a));y.push(rad*Math.sin(a));c.push(k)}
 P.ctl(box,[{k:'l',l:'Lift (0 = flat 2D, 1 = full z = x² + y²)',min:0,max:1,step:.05,v:1}],(v,el,info)=>{
  const z=x.map((a,i)=>v.l*(a*a+y[i]*y[i])),g=P.ls(-2,2,2);

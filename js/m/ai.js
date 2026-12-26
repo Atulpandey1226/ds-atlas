@@ -4,18 +4,29 @@ Our tiny corpus: low (5 times), lower (2), newest (6), widest (3).
 # Why not simply words, or letters?
 <b>Words:</b> there are millions of them, and for a new one ("ungoogleable") there would be no entry. <b>Letters:</b> only a few, but texts get very long and one letter means nothing. BPE lies in between: common words stay whole, rare ones are split up.
 # Start: only letters
-Split everything into letters. The starting vocabulary is all the letters that occur.
-> l o w (5) · l o w e r (2) · n e w e s t (6) · w i d e s t (3)
+Split every word into single letters. Each tile below is one piece (one token). The number says how many times the word occurs in our text.
+> [[l|o|w]] occurs 5 times
+> [[l|o|w|e|r]] occurs 2 times
+> [[n|e|w|e|s|t]] occurs 6 times
+> [[w|i|d|e|s|t]] occurs 3 times
+The starting vocabulary is every different letter you see: l, o, w, e, r, n, s, t, i, d. That is 10.
 # Count neighbours
-For each pair standing side by side: how often? Each word counts as many times as it occurs.
-> e s: 6 (newest) + 3 (widest) = <b>9</b>. s t: 9. w e: 2 + 6 = 8. l o: 7. o w: 7. n e: 6.
+Look at two tiles standing side by side. How often does that pair appear in the whole text? Take [[e|s]]: it is inside "newest", which occurs 6 times, and inside "widest", which occurs 3 times. So the pair appears 6 + 3 = 9 times. Do the same for the other pairs:
+> [[e|s]] 6 (newest) + 3 (widest) = <b>9</b>
+> [[s|t]] 6 (newest) + 3 (widest) = <b>9</b>
+> [[w|e]] 2 (lower) + 6 (newest) = 8
+> [[l|o]] 5 (low) + 2 (lower) = 7
+> [[o|w]] 5 (low) + 2 (lower) = 7
+> [[n|e]] 6 (newest) = 6
 # Glue the most frequent pair
-On a tie, take the first one. "e s" becomes a new token "es", and it is added to the vocabulary.
-> n e w <b>es</b> t (6) · w i d <b>es</b> t (3)
+The highest count is 9. Two pairs share it, so take the first one: e and s. Glue them into one new tile, "es", and add it to the vocabulary. Glued tiles are shown in green.
+> [[n|e|w|es|t]] was [[n|e|w|e|s|t]]
+> [[w|i|d|es|t]] was [[w|i|d|e|s|t]]
 # Count again, glue again
-> Merge 2: "es t" occurs 9 times → <b>est</b>.
-> Merge 3: "l o" occurs 7 times → <b>lo</b>.
-> Merge 4: "lo w" occurs 7 times → <b>low</b>.
+Now repeat with the new tiles: count all pairs, glue the winner.
+> Merge 2: [[es|t]] occurs 9 times → [[est]]
+> Merge 3: [[l|o]] occurs 7 times → [[lo]]
+> Merge 4: [[lo|w]] occurs 7 times → [[low]]
 Without knowing any grammar, it has discovered the ending "est" and the word "low".
 # When does it stop?
 When the vocabulary has the size you want. Each merge adds exactly one token:
@@ -23,7 +34,13 @@ $$ \text{vocabulary}=\text{starting characters}+\text{number of merges}
 > Here: 10 letters (l, o, w, e, r, n, s, t, i, d) + 4 merges = 14. Real models: 50,000 to 200,000.
 # Split up new text
 Break it into letters, then apply the learned merges <b>in the same order</b>.
-> "lowest" never occurred! l o w e s t → l o w es t → l o w est → lo w est → <b>low · est</b>. Two familiar pieces.
+The word "lowest" never occurred in our text. Watch it get split anyway:
+> [[l|o|w|e|s|t]] start with letters
+> [[l|o|w|es|t]] merge 1 (e + s)
+> [[l|o|w|est]] merge 2 (es + t)
+> [[lo|w|est]] merge 3 (l + o)
+> [[low|est]] merge 4 (lo + w)
+Two familiar pieces, "low" and "est", so the model can guess what the new word means.
 # What does it mean in practice?
 For English: 1 token is about 4 characters, or ¾ of a word. Other languages often need more, because they were rarer in the training text.
 $$ \text{tokens}\approx\frac{\text{words}}{0.75}

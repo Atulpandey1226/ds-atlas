@@ -195,7 +195,7 @@ nll = lambda p: -(7*np.log(p) + 3*np.log(1-p))
 print(minimize_scalar(nll, bounds=(0.01, 0.99), method='bounded').x)   # 0.7`,
 viz(box,P){P.ctl(box,[{k:'n',l:'Flips n',min:1,max:100,v:10},{k:'k',l:'Heads k',min:0,max:100,v:7},{k:'p',l:'Try a value of p',min:.01,max:.99,step:.01,v:.5}],(v,[a,b],info)=>{
  const k=Math.min(v.k,v.n),xs=P.ls(.005,.995,300),ll=p=>k*Math.log(p)+(v.n-k)*Math.log(1-p),mle=Math.min(.995,Math.max(.005,k/v.n)),mx=ll(mle);
- P.plot(a,[P.L(xs,xs.map(p=>Math.exp(ll(p)-mx)),'likelihood (scaled)',C.rose),P.S([v.p],[Math.exp(ll(v.p)-mx)],'your p',C.sun,{marker:{size:12}}),P.L([k/v.n,k/v.n],[0,1],'MLE',C.teal,{line:{dash:'dash'}})],{xaxis:{title:'p'},title:{text:'likelihood',font:{size:13}}});
+ P.plot(a,[P.L(xs,xs.map(p=>Math.exp(ll(p)-mx)),'curve',C.rose),P.S([v.p],[Math.exp(ll(v.p)-mx)],'your p',C.sun,{marker:{size:12}}),P.L([k/v.n,k/v.n],[0,1],'MLE',C.teal,{line:{dash:'dash'}})],{xaxis:{title:'p'},title:{text:'likelihood (scaled)',font:{size:13}}});
  P.plot(b,[P.L(xs,xs.map(ll),'log-likelihood',C.dusk),P.S([v.p],[ll(v.p)],'',C.sun,{marker:{size:12}})],{xaxis:{title:'p'},showlegend:false,yaxis:{range:[mx-20,mx+2]},title:{text:'log-likelihood',font:{size:13}}});
  info.innerHTML=P.kv([['MLE  k / n',P.f(k/v.n,3),1],['L(your p) ÷ L(MLE)',P.f(Math.exp(ll(v.p)-mx),4)]]);
 },{n:2,h:300})}},

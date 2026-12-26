@@ -38,9 +38,13 @@ const byId=Object.fromEntries(T.map((t,i)=>[t.id,i]));
 const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
 const plotly=load('https://cdn.plot.ly/plotly-2.35.2.min.js');
 const katex=load('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js').then(()=>load('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js'));
+// split "a \qquad b" into separate formulas so long rows wrap instead of being cut off
+const pieces=x=>{const o=[];let d=0,cur='';for(let i=0;i<x.length;i++){const r=x.slice(i);if(/^\\(begin|left)(?![a-zA-Z])/.test(r))d++;else if(/^\\(end|right)(?![a-zA-Z])/.test(r))d--;else if(x[i]==='{'&&x[i-1]!=='\\')d++;else if(x[i]==='}'&&x[i-1]!=='\\')d--;if(!d&&r.startsWith('\\qquad')){o.push(cur);cur='';i+=5;continue}cur+=x[i]}o.push(cur);return o.filter(s=>s.trim())};
 const math=el=>katex.then(()=>{
- el.querySelectorAll('[data-tex]').forEach(d=>{try{window.katex.render(d.dataset.tex,d,{displayMode:true,throwOnError:false})}catch(e){}});
+ el.querySelectorAll('[data-tex]').forEach(d=>{try{pieces(d.dataset.tex).forEach(s=>{const e=document.createElement('div');d.append(e);window.katex.render(s,e,{displayMode:true,throwOnError:false})})}catch(e){}});
  renderMathInElement(el,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});
+ // keep a full stop or comma on the same line as the formula before it
+ el.querySelectorAll('.katex').forEach(k=>{const h=k.closest('.katex-display')?null:k.parentNode,n=h&&h.nextSibling;if(!n||n.nodeType!==3)return;const m=n.data.match(/^[.,;:!?)]+/),b=k.querySelectorAll('.base');if(!m||!b.length)return;n.data=n.data.slice(m[0].length);const s=document.createElement('span');s.className='pun';s.textContent=m[0];b[b.length-1].append(s)});
 }).catch(()=>{});
 
 function drawNav(filter=''){
